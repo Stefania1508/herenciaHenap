@@ -1,33 +1,28 @@
-
 package clasesEmpleado;
+
 import javax.swing.JOptionPane;
 
-public class Medico extends EmpleadoPlanilla{
-    
+public class Medico extends EmpleadoPlanilla {
+
     private String especialidad;
     private int numeroDeConsultorio;
 
     @Override
-    public  void registrarDatos(){
+    public void registrarDatos() {
         super.registrarDatos();
-        especialidad=JOptionPane.showInputDialog("ingrese su especialidad");
-        numeroDeConsultorio=Integer.parseInt(JOptionPane.showInputDialog("Numero de consultorio"));
-    }
-    public String getEspecialidad() {
-        return especialidad;
-    }
-
-    public void setEspecialidad(String especialidad) {
-        this.especialidad = especialidad;
+        especialidad = JOptionPane.showInputDialog("Ingrese su especialidad");
+        try {
+            numeroDeConsultorio = Integer.parseInt(JOptionPane.showInputDialog("Número de consultorio"));
+        } catch (NumberFormatException e) {
+            numeroDeConsultorio = 0;
+        }
     }
 
-    public int getNumeroDeConsultorio() {
-        return numeroDeConsultorio;
+    @Override
+    public void imprimirDatosPersona(String datos) {
+        super.imprimirDatosPersona(datos);
+        datos += "Especialidad: " + especialidad + "\n";
+        datos += "Número de Consultorio: " + numeroDeConsultorio + "\n";
+        System.out.println(datos);
     }
-
-    public void setNumeroDeConsultorio(int numeroDeConsultorio) {
-        this.numeroDeConsultorio = numeroDeConsultorio;
-    }
-
-  
 }

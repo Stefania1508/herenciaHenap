@@ -1,7 +1,9 @@
 package clasesEmpleado;
+
+import clases.Persona;           // IMPORTANTE para heredar getters de Persona
 import javax.swing.JOptionPane;
 
-public class Empleado extends Persona{
+public class Empleado extends Persona {
 
     private String codigoDeEmpleado;
     private int numeroDeHorasExtras;
@@ -9,63 +11,28 @@ public class Empleado extends Persona{
     private String area;
     private String cargo;
 
-    public String getCodigoDeEmpleado() {
-        return codigoDeEmpleado;
-    }
-    public void setCodigoDeEmpleado(String codigoDeEmpleado) {
-        this.codigoDeEmpleado = codigoDeEmpleado;
-    }
-
-    public int getNumeroDeHorasExtras() {
-        return numeroDeHorasExtras;
-    }
-    public void setNumeroDeHorasExtras(int numeroDeHorasExtras) {
-        this.numeroDeHorasExtras = numeroDeHorasExtras;
-    }
-
-    public String getFechaDeIngreso() {
-        return fechaDeIngreso;
-    }
-    public void setFechaDeIngreso(String fechaDeIngreso) {
-        this.fechaDeIngreso = fechaDeIngreso;
-    }
-
-    public String getArea() {
-        return area;
-    }
-    public void setArea(String area) {
-        this.area = area;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-    public void setCargo(String cargo) {
-        this.cargo = cargo;
-    }
-
     @Override
     public void registrarDatos() {
-        super.registrarDatos(); 
-
-      codigoDeEmpleado= JOptionPane.showInputDialog("ingrese el codigo de empleado");
-      numeroDeHorasExtras= Integer.parseInt(JOptionPane.showInputDialog("Ingrese el numero de horas extras"));
-      fechaDeIngreso= JOptionPane.showInputDialog("ingrese la fecha de ingreso (dd/mm/aa)");
-      area=JOptionPane.showInputDialog("ingrese el area");
-      cargo =JOptionPane.showInputDialog("ingrese el cargo");
-        
+        super.registrarDatos();
+        codigoDeEmpleado = JOptionPane.showInputDialog("Ingrese el código de empleado");
+        try {
+            numeroDeHorasExtras = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el número de horas extras"));
+        } catch (NumberFormatException e) {
+            numeroDeHorasExtras = 0;
+        }
+        fechaDeIngreso = JOptionPane.showInputDialog("Ingrese la fecha de ingreso (dd/mm/aa)");
+        area = JOptionPane.showInputDialog("Ingrese el área");
+        cargo = JOptionPane.showInputDialog("Ingrese el cargo");
     }
-    
+
     @Override
     public void imprimirDatosPersona(String datos) {
         super.imprimirDatosPersona(datos);
-
-        datos = "Codigo De Empleado: " + codigoDeEmpleado + "\n";
-        datos += "Numero De Horas Extras: " + numeroDeHorasExtras + "\n";
-        datos += "Fecha De Ingreso: " + fechaDeIngreso + "\n";
-        datos += "Area: " + area + "\n";
+        datos += "Código de Empleado: " + codigoDeEmpleado + "\n";
+        datos += "Número de Horas Extras: " + numeroDeHorasExtras + "\n";
+        datos += "Fecha de Ingreso: " + fechaDeIngreso + "\n";
+        datos += "Área: " + area + "\n";
         datos += "Cargo: " + cargo + "\n";
-
         System.out.println(datos);
     }
 }

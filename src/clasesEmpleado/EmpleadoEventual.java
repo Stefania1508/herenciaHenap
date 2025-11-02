@@ -1,43 +1,28 @@
-
 package clasesEmpleado;
+
 import javax.swing.JOptionPane;
 
 public class EmpleadoEventual extends Empleado {
-    
+
     private double honorariosPorHora;
     private String fechaTerminoContrato;
 
-    public double getHonorariosPorHora() {
-        return honorariosPorHora;
-    }
-
-    public void setHonorariosPorHora(double honorariosPorHora) {
-        this.honorariosPorHora = honorariosPorHora;
-    }
-
-    public String getFechaTerminoContrato() {
-        return fechaTerminoContrato;
-    }
-
-    public void setFechaTerminoContrato(String fechaTerminoContrato) {
-        this.fechaTerminoContrato = fechaTerminoContrato;
-    }
-    
     @Override
     public void registrarDatos() {
-        super.registrarDatos(); 
-
-        honorariosPorHora= Double.parseDouble(JOptionPane.showInputDialog("Integre el salario mensual"));
-        fechaTerminoContrato= JOptionPane.showInputDialog("Ingrese la fecha de nacimiento(dd/mm/aa)");
+        super.registrarDatos();
+        try {
+            honorariosPorHora = Double.parseDouble(JOptionPane.showInputDialog("Honorarios por hora"));
+        } catch (NumberFormatException e) {
+            honorariosPorHora = 0;
+        }
+        fechaTerminoContrato = JOptionPane.showInputDialog("Fecha término de contrato (dd/mm/aa)");
     }
 
     @Override
     public void imprimirDatosPersona(String datos) {
         super.imprimirDatosPersona(datos);
-
-        datos = "Honorarios por Hora: " + honorariosPorHora + "\n";
-        datos += "Fecha Termino del Contrato: " + fechaTerminoContrato + "\n";
-
+        datos += "Honorarios por Hora: " + honorariosPorHora + "\n";
+        datos += "Fecha Término del Contrato: " + fechaTerminoContrato + "\n";
         System.out.println(datos);
     }
 }

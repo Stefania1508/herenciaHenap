@@ -1,5 +1,5 @@
 public class Principal {
-    public static void main(String arg[]) {
-        Procesos miProcesos = new Procesos();
+    public static void main(String[] args) {
+        new Procesos();
     }
 }

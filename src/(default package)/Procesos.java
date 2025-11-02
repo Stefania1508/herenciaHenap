@@ -40,12 +40,11 @@ public class Procesos {
             }
 
             switch (opcion) {
-                case 0: registrarPaciente(); break;
-                case 1: registrarEmpleado(); break;
-                case 2: registrarCitaMedica(); break; // <--- nombre corregido
-                case 3: imprimirInformacion(); break;
-                default:
-                    System.out.println("No existe el código o la entrada es inválida, verifique nuevamente.");
+                case 0 -> registrarPaciente();
+                case 1 -> registrarEmpleado();
+                case 2 -> registrarCitaMedica();
+                case 3 -> imprimirInformacion();
+                default -> System.out.println("Opción inválida.");
             }
         }
     }
@@ -72,13 +71,12 @@ public class Procesos {
         if (tipoEmpleado == JOptionPane.CLOSED_OPTION) return;
 
         switch (tipoEmpleado) {
-            case 0: {
+            case 0 -> {
                 EmpleadoEventual miEmpleadoEventual = new EmpleadoEventual();
                 miEmpleadoEventual.registrarDatos();
                 miModeloDatos.registrarPersona(miEmpleadoEventual);
-                break;
             }
-            case 1: {
+            case 1 -> {
                 int esMedico = JOptionPane.showConfirmDialog(
                     null,
                     "¿Este empleado es médico?",
@@ -89,17 +87,15 @@ public class Procesos {
 
                 if (esMedico == JOptionPane.YES_OPTION) {
                     Medico miMedico = new Medico();
-                    miMedico.registrarDatos(); // <--- Faltaba
+                    miMedico.registrarDatos();
                     miModeloDatos.registrarPersona(miMedico);
                 } else {
                     EmpleadoPlanilla miEmpleadoPlanilla = new EmpleadoPlanilla();
                     miEmpleadoPlanilla.registrarDatos();
                     miModeloDatos.registrarPersona(miEmpleadoPlanilla);
                 }
-                break;
             }
-            default:
-                System.out.println("El tipo de empleado ingresado no es válido. Inténtelo nuevamente");
+            default -> System.out.println("Tipo de empleado inválido.");
         }
     }
 
@@ -107,7 +103,7 @@ public class Procesos {
         String[] opciones = {
             "1. Listar Pacientes",
             "2. Listar Empleados Eventuales",
-            "3. Listar Empleados por Planilla",
+            "3. Listar Empleados por Planilla (y Médicos)",
             "4. Listar Médicos"
         };
 
@@ -125,17 +121,15 @@ public class Procesos {
 
         System.out.println("******************************************");
         switch (opcion) {
-            case 0: miModeloDatos.imprimirPacientes(); break;
-            case 1: miModeloDatos.imprimirEmpleadosEventuales(); break;
-            case 2: miModeloDatos.imprimirEmpleadosPorPlanilla(); break;
-            case 3: miModeloDatos.imprimirMedicos(); break;
-            default: System.out.println("No existe esa opción");
+            case 0 -> miModeloDatos.imprimirPacientes();
+            case 1 -> miModeloDatos.imprimirEmpleadosEventuales();
+            case 2 -> miModeloDatos.imprimirEmpleadosPorPlanilla(); // incluye médicos (punto 2)
+            case 3 -> miModeloDatos.imprimirMedicos();
+            default -> System.out.println("No existe esa opción");
         }
     }
 
     private void registrarCitaMedica() {
-        System.out.println("Iniciando registro de cita...");
-        // TODO: flujo de selección de paciente, médico, fecha/hora, etc.
         JOptionPane.showMessageDialog(null, "Módulo de citas en construcción.");
     }
 }
